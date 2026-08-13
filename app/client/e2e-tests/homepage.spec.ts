@@ -4,17 +4,17 @@ test.describe('Tailspin Shelter Homepage', () => {
   test('should load homepage and display title', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page).toHaveTitle(/Tailspin Shelter - Find Your Forever Friend/);
+    await expect(page).toHaveTitle(/Tailspin Shelter - 找到你的最佳伙伴/);
 
-    await expect(page.getByRole('heading', { name: 'Welcome to Tailspin Shelter' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '欢迎来到 Tailspin Shelter' })).toBeVisible();
 
-    await expect(page.getByText('Find your perfect companion from our wonderful selection')).toBeVisible();
+    await expect(page.getByText('在我们精心挑选的狗狗中')).toBeVisible();
   });
 
   test('should display dog list', async ({ page }) => {
     await page.goto('/');
 
-    await expect(page.getByRole('heading', { name: 'Available Dogs' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '可领养的狗狗' })).toBeVisible();
 
     const dogList = page.getByTestId('dog-list');
     await expect(dogList).toBeVisible();
@@ -41,7 +41,7 @@ test.describe('Tailspin Shelter Homepage', () => {
 
     const pagination = page.getByTestId('pagination');
     await expect(pagination).toBeVisible();
-    await expect(page.getByTestId('pagination-info')).toContainText('Page 1 of 2');
+    await expect(page.getByTestId('pagination-info')).toContainText('第 1 页，共 2 页');
     await expect(page.getByTestId('pagination-next')).toBeVisible();
   });
 

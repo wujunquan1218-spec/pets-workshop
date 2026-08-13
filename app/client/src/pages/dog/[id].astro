@@ -15,16 +15,16 @@ try {
   if (response.ok) {
     dog = await response.json();
   } else if (response.status === 404) {
-    error = 'Dog not found';
+    error = '未找到狗狗';
   } else {
-    error = `Failed to fetch dog: ${response.status} ${response.statusText}`;
+    error = `获取狗狗信息失败：${response.status} ${response.statusText}`;
   }
 } catch (err) {
-  error = `Error: ${err instanceof Error ? err.message : String(err)}`;
+  error = `错误：${err instanceof Error ? err.message : String(err)}`;
 }
 ---
 
-<Layout title="Dog Details - Tailspin Shelter">
+<Layout title="狗狗详情 - Tailspin Shelter">
   <div class="py-8">
     {error ? (
       <div class="bg-red-500/20 border border-red-500/50 text-red-400 rounded-xl p-6" data-testid="error-message">
@@ -34,7 +34,7 @@ try {
       <DogDetails dog={dog} />
     ) : (
       <div class="bg-slate-800/60 backdrop-blur-sm rounded-xl p-6">
-        <p class="text-slate-400">No dog information available</p>
+        <p class="text-slate-400">暂无狗狗信息</p>
       </div>
     )}
 
@@ -43,7 +43,7 @@ try {
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
           <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
         </svg>
-        Back to All Dogs
+        返回全部狗狗
       </a>
     </div>
   </div>

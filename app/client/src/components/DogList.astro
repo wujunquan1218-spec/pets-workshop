@@ -13,11 +13,11 @@ const { dogs } = Astro.props;
 ---
 
 <div>
-  <h2 class="text-2xl font-medium mb-6 text-slate-100">Available Dogs</h2>
+  <h2 class="text-2xl font-medium mb-6 text-slate-100">可领养的狗狗</h2>
 
   {dogs.length === 0 ? (
     <div class="text-center py-12 bg-slate-800/50 backdrop-blur-sm rounded-xl border border-slate-700" data-testid="empty-state">
-      <p class="text-slate-300">No dogs available at the moment.</p>
+      <p class="text-slate-300">目前暂无可领养的狗狗。</p>
     </div>
   ) : (
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-testid="dog-list">
@@ -33,7 +33,7 @@ const { dogs } = Astro.props;
               <h3 class="text-xl font-semibold text-slate-100 mb-2 group-hover:text-blue-400 transition-colors" data-testid="dog-name">{dog.name}</h3>
               <p class="text-slate-400 mb-4" data-testid="dog-breed">{dog.breed}</p>
               <div class="mt-4 text-sm text-blue-400 font-medium flex items-center">
-                <span>View details</span>
+                <span>查看详情</span>
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1 transform transition-transform duration-300 group-hover:translate-x-2" viewBox="0 0 20 20" fill="currentColor">
                   <path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" />
                 </svg>

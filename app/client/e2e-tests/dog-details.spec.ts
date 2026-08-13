@@ -10,7 +10,7 @@ test.describe('Dog Details', () => {
     await firstDogCard.click();
 
     await expect(page).toHaveURL(/\/dog\/\d+/);
-    await expect(page).toHaveTitle(/Dog Details - Tailspin Shelter/);
+    await expect(page).toHaveTitle(/狗狗详情 - Tailspin Shelter/);
     await expect(page.getByTestId('dog-details')).toBeVisible();
     await expect(page.getByTestId('dog-name')).toHaveText(dogName!);
   });
@@ -22,8 +22,8 @@ test.describe('Dog Details', () => {
     await expect(page.getByTestId('dog-name')).toHaveText('Buddy');
     await expect(page.getByTestId('dog-breed')).toContainText('Golden Retriever');
     await expect(page.getByTestId('dog-age')).toContainText('3');
-    await expect(page.getByTestId('dog-gender')).toContainText('Male');
-    await expect(page.getByTestId('dog-status')).toHaveText('Available');
+    await expect(page.getByTestId('dog-gender')).toContainText('公');
+    await expect(page.getByTestId('dog-status')).toHaveText('可领养');
     await expect(page.getByTestId('dog-description')).toContainText('friendly and loyal');
   });
 
@@ -33,13 +33,13 @@ test.describe('Dog Details', () => {
     await page.getByTestId('back-link').click();
 
     await expect(page).toHaveURL('/');
-    await expect(page.getByRole('heading', { name: 'Welcome to Tailspin Shelter' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '欢迎来到 Tailspin Shelter' })).toBeVisible();
   });
 
   test('should handle invalid dog ID gracefully', async ({ page }) => {
     await page.goto('/dog/99999');
 
-    await expect(page).toHaveTitle(/Dog Details - Tailspin Shelter/);
+    await expect(page).toHaveTitle(/狗狗详情 - Tailspin Shelter/);
     await expect(page.getByTestId('error-message')).toBeVisible();
     await expect(page.getByTestId('back-link')).toBeVisible();
   });

@@ -20,18 +20,18 @@ try {
     page = data.page;
     totalPages = data.total_pages;
   } else {
-    error = `Failed to fetch data: ${response.status} ${response.statusText}`;
+    error = `获取数据失败：${response.status} ${response.statusText}`;
   }
 } catch (err) {
-  error = `Error: ${err instanceof Error ? err.message : String(err)}`;
+  error = `错误：${err instanceof Error ? err.message : String(err)}`;
 }
 ---
 
-<Layout title="Tailspin Shelter - Find Your Forever Friend">
+<Layout title="Tailspin Shelter - 找到你的最佳伙伴">
   <div class="py-8">
     <div class="max-w-3xl mb-10">
-      <h1 class="text-4xl font-bold mb-4 text-slate-100">Welcome to Tailspin Shelter</h1>
-      <p class="text-xl text-slate-300">Find your perfect companion from our wonderful selection of dogs looking for their forever homes.</p>
+      <h1 class="text-4xl font-bold mb-4 text-slate-100">欢迎来到 Tailspin Shelter</h1>
+      <p class="text-xl text-slate-300">在我们精心挑选的狗狗中，找到最适合你的伴侣，并给它一个温暖的家。</p>
     </div>
 
     {error ? (
@@ -50,16 +50,16 @@ try {
                 class="px-4 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:border-blue-500/50 hover:text-blue-400 transition-colors"
                 data-testid="pagination-prev"
               >
-                ← Previous
+                ← 上一页
               </a>
             ) : (
               <span class="px-4 py-2 rounded-lg bg-slate-800/50 border border-slate-700/50 text-slate-600 cursor-not-allowed">
-                ← Previous
+                ← 上一页
               </span>
             )}
 
             <span class="px-4 py-2 text-slate-300" data-testid="pagination-info">
-              Page {page} of {totalPages}
+              第 {page} 页，共 {totalPages} 页
             </span>
 
             {page < totalPages ? (
@@ -68,11 +68,11 @@ try {
                 class="px-4 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 hover:border-blue-500/50 hover:text-blue-400 transition-colors"
                 data-testid="pagination-next"
               >
-                Next →
+                下一页 →
               </a>
             ) : (
               <span class="px-4 py-2 rounded-lg bg-slate-800/50 border border-slate-700/50 text-slate-600 cursor-not-allowed">
-                Next →
+                下一页 →
               </span>
             )}
           </nav>
