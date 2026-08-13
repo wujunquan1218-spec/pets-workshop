@@ -21,27 +21,27 @@ const { dog } = Astro.props;
     <div class="flex justify-between items-start">
       <h1 class="text-3xl font-bold text-slate-100 mb-2" data-testid="dog-name">{dog.name}</h1>
       {dog.status === 'AVAILABLE' ? (
-        <span class="bg-green-500/20 text-green-400 text-sm px-3 py-1 rounded-full" data-testid="dog-status">Available</span>
+        <span class="bg-green-500/20 text-green-400 text-sm px-3 py-1 rounded-full" data-testid="dog-status">可领养</span>
       ) : dog.status === 'PENDING' ? (
-        <span class="bg-amber-500/20 text-amber-400 text-sm px-3 py-1 rounded-full" data-testid="dog-status">Pending Adoption</span>
+        <span class="bg-amber-500/20 text-amber-400 text-sm px-3 py-1 rounded-full" data-testid="dog-status">等待领养</span>
       ) : (
-        <span class="bg-red-500/20 text-red-400 text-sm px-3 py-1 rounded-full" data-testid="dog-status">Adopted</span>
+        <span class="bg-red-500/20 text-red-400 text-sm px-3 py-1 rounded-full" data-testid="dog-status">已领养</span>
       )}
     </div>
 
     <div class="grid grid-cols-2 gap-4 mb-6 mt-4">
       <div class="flex items-center">
-        <p class="text-slate-300" data-testid="dog-breed">Breed: {dog.breed}</p>
+        <p class="text-slate-300" data-testid="dog-breed">品种：{dog.breed}</p>
       </div>
       <div class="flex items-center">
-        <p class="text-slate-300" data-testid="dog-age">Age: {dog.age} {dog.age === 1 ? 'year' : 'years'}</p>
+        <p class="text-slate-300" data-testid="dog-age">年龄：{dog.age} 岁</p>
       </div>
       <div class="flex items-center">
-        <p class="text-slate-300" data-testid="dog-gender">Gender: {dog.gender}</p>
+        <p class="text-slate-300" data-testid="dog-gender">性别：{dog.gender === 'Male' ? '公' : dog.gender === 'Female' ? '母' : dog.gender}</p>
       </div>
     </div>
 
-    <h2 class="text-lg font-semibold text-slate-200 mb-2">About {dog.name}</h2>
+    <h2 class="text-lg font-semibold text-slate-200 mb-2">关于 {dog.name}</h2>
     <p class="text-slate-400" data-testid="dog-description">{dog.description}</p>
   </div>
 </div>
